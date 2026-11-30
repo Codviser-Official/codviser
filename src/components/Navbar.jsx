@@ -100,7 +100,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`navbar${scrolled || menuOpen ? ' scrolled' : ''}`}>
+      <nav className={`navbar${location.pathname === '/' ? ' navbar--home' : ''}${scrolled || menuOpen ? ' scrolled' : ''}`}>
         {/* Logo */}
         <Link to="/" className="nav-logo" onClick={(e) => handleNavClick(e, '#hero')}>
           <CodviserLogo width={120} color="#000000" />
@@ -134,6 +134,8 @@ export default function Navbar() {
           <button
             className="nav-hamburger"
             aria-label="Toggle menu"
+            aria-controls="mobile-navigation"
+            aria-expanded={menuOpen}
             onClick={() => setMenuOpen(v => !v)}
           >
             <span style={{ transform: menuOpen ? 'rotate(45deg) translateY(6.5px)' : 'none' }} />
@@ -144,7 +146,7 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile overlay */}
-      <div className={`mobile-overlay${menuOpen ? ' open' : ''}`}>
+      <div id="mobile-navigation" className={`mobile-overlay${menuOpen ? ' open' : ''}`} inert={!menuOpen}>
         {NAV_LINKS.map(({ label, href }, i) => (
           <a
             key={label}

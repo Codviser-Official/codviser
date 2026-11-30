@@ -1,5 +1,5 @@
 .about-section {
-  background: var(--about-bg);
+  background: var(--site-content-wash);
   padding-top: 160px;
   padding-bottom: 60px;
   border-top: 1px solid var(--about-glass-border);
@@ -47,7 +47,7 @@
 .story-text {
   font-size: 19px;
   line-height: 1.6;
-  color: var(--about-text-secondary);
+  color: var(--text-secondary);
 }
 
 .about-sidebar {
@@ -73,7 +73,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--about-text-secondary);
+  color: var(--text-secondary);
   margin-bottom: 24px;
 }
 
@@ -113,7 +113,7 @@
 
 .principle-desc {
   font-size: 16px;
-  color: var(--about-text-secondary);
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 

@@ -1,0 +1,121 @@
+.site-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #3c5663;
+}
+
+.site-mesh-field {
+  position: absolute;
+  inset: -4%;
+}
+
+.site-mesh-layer {
+  position: absolute;
+  background: var(--gradient);
+  filter: blur(clamp(36px, 5.6vw, 100px));
+}
+
+.site-mesh-steel {
+  top: -59%;
+  left: 18%;
+  width: 111%;
+  height: 133%;
+  --gradient: radial-gradient(ellipse at 50% 47%, #8ba8b8 10%, #7b96a9 32%, transparent 72%);
+}
+
+.site-mesh-olive {
+  bottom: -37%;
+  left: -21%;
+  width: 127%;
+  height: 109%;
+  --gradient: radial-gradient(ellipse at 51% 49%, #858b79 10%, #929784b8 35%, transparent 73%);
+}
+
+.site-mesh-beige {
+  bottom: -56%;
+  left: -32%;
+  width: 106%;
+  height: 113%;
+  --gradient: radial-gradient(ellipse at 49% 45%, #d8c9a3 13%, #c8ba99db 38%, transparent 73%);
+}
+
+.site-mesh-cyan {
+  top: -41%;
+  left: 12%;
+  width: 84%;
+  height: 115%;
+  --gradient: radial-gradient(ellipse at 51% 42%, #e4fdff 11%, #d8f7fa 32%, #b9e0e6b3 48%, transparent 72%);
+}
+
+.site-mesh-yellow {
+  bottom: -9%;
+  left: -39%;
+  width: 107%;
+  height: 71%;
+  --gradient: radial-gradient(ellipse at 49% 47%, #fff0ba 11%, #fff3c9e8 31%, #fbe7ab99 50%, transparent 73%);
+}
+
+.site-mesh-white {
+  top: -41%;
+  left: -54%;
+  width: 143%;
+  height: 141%;
+  --gradient: radial-gradient(ellipse at 47% 47%, #fff 36%, #fffffff0 43%, transparent 72%);
+}
+
+@media (max-width: 768px) {
+  .site-mesh-layer {
+    width: auto;
+    height: auto;
+    filter: blur(clamp(16px, 4.8vw, 38px));
+  }
+
+  .site-mesh-steel {
+    inset: -18% -30% -9% -10%;
+    --gradient: radial-gradient(ellipse 52% 55% at 76% 32%, #8ba8b8 7%, #7b96a9 25%, #7b96a995 48%, transparent 90%);
+  }
+
+  .site-mesh-olive {
+    inset: -8% -12% -15% -24%;
+    --gradient: radial-gradient(ellipse 44% 36% at 51% 73%, #858b79 8%, #929784c4 34%, transparent 94%);
+  }
+
+  .site-mesh-beige {
+    inset: -5% -8% -18% -22%;
+    --gradient: radial-gradient(ellipse 43% 42% at 30% 85%, #d8c9a3 12%, #c8ba99db 38%, transparent 94%);
+  }
+
+  .site-mesh-cyan {
+    inset: -17% -18% -7% -8%;
+    --gradient: radial-gradient(ellipse 48% 42% at 72% 24%, #e4fdff 9%, #d8f7fa 26%, #b9e0e6c4 51%, transparent 94%);
+  }
+
+  .site-mesh-yellow {
+    inset: -5% -12% -15% -26%;
+    --gradient: radial-gradient(ellipse 61% 39% at 24% 63%, #fff0ba 11%, #fff3c9f2 34%, #fbe7abc4 58%, transparent 93%);
+  }
+
+  .site-mesh-white {
+    inset: -17% -9% -8% -25%;
+    --gradient: radial-gradient(ellipse 64% 63% at 23% 28%, #fff 21%, #fffffff5 39%, transparent 94%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-mesh-field {
+    animation: site-mesh-drift 36s ease-in-out infinite;
+  }
+}
+
+@keyframes site-mesh-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(1%, -1%, 0) scale(1.035);
+  }
+}

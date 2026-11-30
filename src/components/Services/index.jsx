@@ -1,208 +1,75 @@
-import { useInView } from '../../hooks/useInView';
-import { servicesConfig as config } from './services.config';
+import { useState } from 'react';
+import { SERVICES } from './services.config';
 import './services.css';
 
-const SERVICES_DATA = [
-  {
-    id: 's1',
-    num: '01',
-    title: 'Website Development',
-    desc: 'High-performance, scalable web applications built with modern frameworks to ensure speed and security.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <rect x="2" y="3" width="20" height="18" rx="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M2 8h20M6 5.5h.01M9 5.5h.01M12 5.5h.01" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    )
-  },
-  {
-    id: 's2',
-    num: '02',
-    title: 'App Development',
-    desc: 'Native and cross-platform mobile solutions that combine intuitive UI with robust performance.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <rect x="5" y="2" width="14" height="20" rx="3" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M12 18h.01M9 5h6" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="12" cy="11" r="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M12 13v1" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    )
-  },
-  {
-    id: 's-custom',
-    num: '03',
-    title: 'Custom Softwares',
-    desc: 'Tailored software solutions engineered to meet your unique business requirements and optimize operations.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M8 9l3 3-3 3M13 15h3" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="3" y="5" width="18" height="14" rx="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    )
-  },
-  {
-    id: 's-automation',
-    num: '04',
-    title: 'Automation & Workflow',
-    desc: 'Streamline processes, reduce manual tasks, and improve efficiency with intelligent automation tools.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M12 8v4l3 3" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="12" cy="12" r="9" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    )
-  },
-  {
-    id: 's3',
-    num: '05',
-    title: 'Ads Marketing',
-    desc: 'Data-driven marketing strategies designed to maximize your ROI and grow your online presence.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M3 20v-5l4-3 5 4 9-7" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="3" cy="20" r="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="7" cy="12" r="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="12" cy="16" r="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="21" cy="9" r="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    )
-  },
-  {
-    id: 's4',
-    num: '06',
-    title: 'Brand Identity & Designs',
-    desc: 'Crafting unique visual identities and strategic branding that resonate with your target audience.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M12 2l9 7-9 13-9-13 9-7z" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M12 2v20M3 9h18" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    )
-  }
-]
+const ropeEnd = 4;
+const ropeControl = 52;
 
 export default function Services() {
-  const [headerRef, headerInView] = useInView(0.1)
-
-  // Inject configuration as CSS variables
-  const sectionStyles = {
-    '--services-bg': config.appearance.background,
-    '--services-spotlight-color': config.appearance.spotlight.color,
-    '--services-spotlight-size': config.appearance.spotlight.size,
-    '--services-spotlight-pos': config.appearance.spotlight.position,
-    '--services-noise-opacity': config.appearance.noise.opacity,
-    '--services-border-color': config.appearance.topBorder.color,
-    '--services-glow': config.appearance.accents.glow,
-    '--services-heading-gradient': config.appearance.accents.headingGradient,
-    '--services-hover-bg': config.appearance.accents.hoverBg,
-    '--services-accent-line': config.appearance.accents.accentLine,
-    '--services-accent-primary': config.appearance.accents.primary,
-    '--services-max-width': config.layout.maxWidth,
-    '--services-padding-top': config.layout.paddingTop,
-    '--services-padding-bottom': config.layout.paddingBottom,
-
-    // New Theme Color Variables
-    '--services-text-heading': config.appearance.colors.textHeading,
-    '--services-text-subtitle': config.appearance.colors.textSubtitle,
-    '--services-eyebrow-color': config.appearance.colors.eyebrow,
-    '--services-eyebrow-line': config.appearance.colors.eyebrowLine,
-    '--services-card-title': config.appearance.colors.cardTitle,
-    '--services-card-title-hover': config.appearance.colors.cardTitleHover,
-    '--services-card-desc': config.appearance.colors.cardDesc,
-    '--services-card-desc-hover': config.appearance.colors.cardDescHover,
-    '--services-card-border': config.appearance.colors.cardBorder,
-    '--services-num-color': config.appearance.colors.numColor,
-    '--services-num-border': config.appearance.colors.numBorder,
-    '--services-num-hover-color': config.appearance.colors.numHoverColor,
-    '--services-num-hover-border': config.appearance.colors.numHoverBorder,
-    '--services-icon-color': config.appearance.colors.iconColor,
-    '--services-icon-box-bg': config.appearance.colors.iconBoxBg,
-    '--services-icon-box-border': config.appearance.colors.iconBoxBorder,
-    '--services-icon-hover-color': config.appearance.colors.iconHoverColor,
-    '--services-icon-box-hover-bg': config.appearance.colors.iconBoxHoverBg,
-    '--services-icon-box-hover-border': config.appearance.colors.iconBoxHoverBorder,
-    '--services-arrow-color': config.appearance.colors.arrowColor,
-    '--services-arrow-bg': config.appearance.colors.arrowBg,
-    '--services-arrow-border': config.appearance.colors.arrowBorder,
-    '--services-arrow-hover-color': config.appearance.colors.arrowHoverColor,
-    '--services-arrow-hover-bg': config.appearance.colors.arrowHoverBg,
-    '--services-arrow-hover-border': config.appearance.colors.arrowHoverBorder,
-    '--services-cta-text': config.appearance.colors.ctaText,
-  };
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const selectedService = SERVICES[selectedIndex];
 
   return (
-    <section
-      className="section provide-section"
-      id="services"
-      style={sectionStyles}
-    >
-      <div className="provide-spotlight" />
-
+    <section className="section provide-section" id="services" aria-labelledby="services-title">
       <div className="inner">
-        <div
-          ref={headerRef}
-          className={`provide-header ${headerInView ? 'reveal-visible' : ''}`}
-        >
-          <div className="provide-eyebrow-wrap">
-            <div className="provide-eyebrow-line" />
-            <span className="provide-eyebrow">Our Services</span>
-            <div className="provide-eyebrow-line" />
+        <header className="services-intro">
+          <div>
+            <p className="services-eyebrow">Our Services</p>
+            <h2 className="services-title" id="services-title">What We Provide</h2>
           </div>
+          <p className="provide-subtitle">End-to-end digital solutions tailored for your business.</p>
+        </header>
 
-          <h2 className="provide-title">
-            What We <span>Provide</span>
-          </h2>
+        <div className="services-gallery-scroll" role="region" aria-label="Service cards" tabIndex={0}>
+          <div className="services-rope-track" style={{ '--service-count': SERVICES.length }}>
+            <svg className="services-rope" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true">
+              <path d={`M0 ${ropeEnd} Q50 ${ropeControl} 100 ${ropeEnd}`} vectorEffect="non-scaling-stroke" />
+            </svg>
+            <ul className="services-gallery" role="list">
+              {SERVICES.map(({ image, title, description }, index) => {
+                // The center of each grid column lands at the same fraction along the rope.
+                const position = (index + 0.5) / SERVICES.length;
+                const attachment = ropeEnd + 2 * (ropeControl - ropeEnd) * position * (1 - position);
 
-          <p className="provide-subtitle">
-            End-to-end digital solutions tailored for your business.
-          </p>
+                return (
+                  <li className="service-hanging-slot" key={image} style={{ '--rope-attachment': `${attachment}px` }}>
+                    <div className="service-hanger">
+                      <article className="service-hanging-card">
+                        <img src={image} alt="" loading="lazy" decoding="async" width="640" height="480" />
+                        <button
+                          className="service-card-select"
+                          type="button"
+                          aria-label={title}
+                          aria-pressed={index === selectedIndex}
+                          aria-controls="services-mobile-detail"
+                          onClick={() => setSelectedIndex(index)}
+                        />
+                        <div className="service-hanging-copy">
+                          <h3>{title}</h3>
+                          <p>{description}</p>
+                        </div>
+                      </article>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
 
-        <div className="service-stack">
-          {SERVICES_DATA.map((s, idx) => (
-            <ServiceCard key={s.id} service={s} index={idx} />
-          ))}
+        <div className="services-mobile-detail" id="services-mobile-detail" aria-live="polite">
+          <img src={selectedService.image} alt="" loading="lazy" decoding="async" width="640" height="480" />
+          <div className="service-hanging-copy">
+            <h3>{selectedService.title}</h3>
+            <p>{selectedService.description}</p>
+          </div>
         </div>
 
-        <div className="provide-cta-strip">
-          <p className="cta-text">Ready to build something great?</p>
-          <a href="#contact" className="cta-link">Start a project →</a>
+        <div className="services-project">
+          <p>Ready to build something great?</p>
+          <a href="#contact">Start a project</a>
         </div>
       </div>
     </section>
-  )
-}
-
-function ServiceCard({ service, index }) {
-  const [cardRef, inView] = useInView(config.animations.revealThreshold)
-  const delay = index * config.animations.cardStaggerDelay
-
-  return (
-    <div
-      ref={cardRef}
-      className={`service-card ${inView ? 'reveal-visible' : ''}`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
-      <div
-        className="card-num-badge"
-        style={{ transitionDelay: `${delay + config.animations.numberBadgeDelay}ms` }}
-      >
-        {service.num}
-      </div>
-
-      <div className="card-info">
-        <h3 className="card-title">{service.title}</h3>
-        <p className="card-desc">{service.desc}</p>
-      </div>
-
-      <div className="card-icon-box">
-        {service.icon}
-      </div>
-
-      <div className="card-arrow-btn">
-        →
-      </div>
-    </div>
-  )
+  );
 }

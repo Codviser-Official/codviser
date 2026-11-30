@@ -13,10 +13,8 @@ export default function About() {
     `reveal-up${inView ? ' reveal-visible' : ''} ${extra}`.trim();
 
   const sectionStyles = {
-    '--about-bg': colors.background,
     '--about-accent': colors.accent,
     '--about-text': colors.text,
-    '--about-text-secondary': colors.textSecondary,
     '--about-glass-border': colors.glassBorder,
     '--about-principle-hover': colors.principleHover,
   };
