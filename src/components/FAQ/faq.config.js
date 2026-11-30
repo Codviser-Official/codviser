@@ -1,5 +1,59 @@
 export const faqConfig = [
   {
+    category: "brand",
+    tag: "Brand",
+    question: "Is Codviser the same as Codeviser?",
+    answer: 'Codeviser is a common spelling variation of Codviser. The official company name is Codviser Software Agency, and our official website is <a href="https://www.codviser.com/">www.codviser.com</a>.'
+  },
+  {
+    category: "brand",
+    tag: "Brand",
+    question: "Is Codevicer or Codvicer the correct spelling?",
+    answer: "The correct spelling of our brand is Codviser. Visitors searching for Codevicer or Codvicer may be looking for Codviser Software Agency."
+  },
+  {
+    category: "brand",
+    tag: "Brand",
+    question: "Are Codvisor and Codevisor alternative names for Codviser?",
+    answer: 'Codvisor and Codevisor are possible misspellings of Codviser. Our official brand name is Codviser, and you can find our services at <a href="https://www.codviser.com/">www.codviser.com</a>.'
+  },
+  {
+    category: "service",
+    tag: "Services",
+    question: "What services does Codviser Software Agency provide?",
+    answer: "Codviser Software Agency provides website development, mobile app development, custom software solutions, UI/UX design and digital solutions tailored to business requirements."
+  },
+  {
+    category: "brand",
+    tag: "Brand",
+    question: "What is Codviser Software Company?",
+    answer: "Codviser is a software development company focused on building modern, scalable and user-friendly digital products for businesses and organizations."
+  },
+  {
+    category: "service",
+    tag: "Services",
+    question: "Does Codviser provide web development services?",
+    answer: "Yes. Codviser Web Development services include responsive business websites, e-commerce platforms, custom web applications and website development solutions."
+  },
+  {
+    category: "service",
+    tag: "Services",
+    question: "What are Codviser Digital Solutions?",
+    answer: "Codviser Digital Solutions help businesses establish and improve their digital presence through modern websites, software applications and technology-driven business solutions."
+  },
+  {
+    category: "service",
+    tag: "Services",
+    question: "Does Codviser develop custom software for businesses?",
+    answer: "Yes. Codviser develops customized software solutions based on specific business requirements, operational needs and growth objectives."
+  },
+  {
+    category: "brand",
+    tag: "Brand",
+    question: "What is the official website of Codviser?",
+    answer: 'The official website of Codviser Software Agency is <a href="https://www.codviser.com/">https://www.codviser.com</a>. Visitors can explore our services and contact our team through the website.'
+  },
+  {
     category: "service",
     tag: "Services",
     question: "What does a full-stack development company like Codviser actually build?",
