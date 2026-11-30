@@ -106,8 +106,11 @@
 }
 
 .principle-title {
+  font-family: inherit;
   font-size: 19px;
   font-weight: 600;
+  letter-spacing: normal;
+  line-height: normal;
   color: var(--about-text);
 }
 

@@ -37,15 +37,25 @@ export default function useHeroMotion(heroRef) {
   useLayoutEffect(() => {
     const hero = heroRef.current;
     const nav = document.querySelector('.navbar--home');
+    const root = document.getElementById('root');
+    const entranceAlreadyVisible = root.hasAttribute('data-entrance-pending')
+      && getComputedStyle(hero.querySelector('.hero-headline')).opacity === '1';
     const media = gsap.matchMedia(hero);
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
       const observer = new IntersectionObserver(([entry]) => {
         hero.classList.toggle('hero-in-view', entry.isIntersecting);
       });
       observer.observe(hero);
 
+      function stopObserving() {
+        observer.disconnect();
+        hero.classList.remove('hero-in-view');
+      }
+
+      if (entranceAlreadyVisible) return stopObserving;
+
+      const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
       if (nav) timeline.from(nav, { opacity: 0, y: -9, duration: 0.75 }, 0.1);
 
       timeline
@@ -62,12 +72,12 @@ export default function useHeroMotion(heroRef) {
       nav?.addEventListener('focusin', finishOnFocus);
 
       return () => {
-        observer.disconnect();
-        hero.classList.remove('hero-in-view');
+        stopObserving();
         hero.removeEventListener('focusin', finishOnFocus);
         nav?.removeEventListener('focusin', finishOnFocus);
       };
     });
+    root.removeAttribute('data-entrance-pending');
 
     media.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () =>
       addCtaHoverMotion(hero.querySelector('.hero-cta')));

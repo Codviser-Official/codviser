@@ -16,6 +16,7 @@ export default function Navbar() {
   const isMobile = useIsMobile()
   const navigate = useNavigate()
   const location = useLocation()
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     const wrapper = document.querySelector('.scroll-wrapper, .page-wrapper');
@@ -93,7 +94,7 @@ export default function Navbar() {
     <>
       <nav className={`navbar${location.pathname === '/' ? ' navbar--home' : ''}${scrolled || menuOpen ? ' scrolled' : ''}`}>
         {/* Logo */}
-        <Link to="/" className="nav-logo" onClick={(e) => handleNavClick(e, '#hero')}>
+        <Link to="/" className="nav-logo" aria-label="Codviser home" onClick={(e) => handleNavClick(e, '#hero')}>
           <CodviserLogo width={120} color="#000000" />
         </Link>
 
@@ -104,7 +105,7 @@ export default function Navbar() {
             return (
               <li key={label}>
                 <a
-                  href={href}
+                  href={isHome ? href : `/${href}`}
                   className={location.pathname === '/' && active === id ? 'active' : ''}
                   onClick={(e) => handleNavClick(e, href)}
                 >
@@ -141,7 +142,7 @@ export default function Navbar() {
         {NAV_LINKS.map(({ label, href }, i) => (
           <a
             key={label}
-            href={href}
+            href={isHome ? href : `/${href}`}
             onClick={(e) => handleNavClick(e, href)}
             className={`reveal-up stagger-${i + 1}${menuOpen ? ' reveal-visible' : ''}`}
           >

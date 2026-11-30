@@ -107,6 +107,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  #root[data-entrance-pending] :is(.hero-headline, .hero-subheadline, .hero-cta-wrap, .hero-stack, .navbar--home) {
+    opacity: 0;
+    animation: hero-prerender-fallback 0s 2s forwards;
+  }
+
   .hero-section::before {
     position: absolute;
     inset: -12%;
@@ -137,6 +142,10 @@
       transform: translateY(-2px) scale(1.1);
     }
   }
+}
+
+@keyframes hero-prerender-fallback {
+  to { opacity: 1; }
 }
 
 @keyframes hero-gradient-drift {

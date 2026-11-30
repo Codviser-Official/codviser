@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="inner">
         <div className="footer-inner">
-          <div className="footer-copy">
+          <div className="footer-copy" suppressHydrationWarning>
             © {currentYear} Codviser. All rights reserved.
           </div>
           <ul className="footer-links">

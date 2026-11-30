@@ -37,21 +37,23 @@ export default function FAQ() {
                 className={`faq-item ${activeIndex === index ? 'active' : ''} reveal-up reveal-visible`}
                 style={{ transitionDelay: `${index * 0.05}s` }}
               >
-                <button 
-                  className="faq-question" 
-                  onClick={() => toggleAccordion(index)}
-                  aria-expanded={activeIndex === index}
-                >
-                  <span className="question-text">
-                    {item.question}
-                  </span>
-                  <span className="faq-icon"></span>
-                </button>
-                <div className="faq-answer">
+                <h2>
+                  <button
+                    className="faq-question"
+                    type="button"
+                    onClick={() => toggleAccordion(index)}
+                    aria-expanded={activeIndex === index}
+                    aria-controls={`faq-answer-${index}`}
+                  >
+                    <span className="question-text">{item.question}</span>
+                    <span className="faq-icon" aria-hidden="true" />
+                  </button>
+                </h2>
+                <div className="faq-answer" id={`faq-answer-${index}`}>
                   <div className="faq-answer-inner">
                     <p dangerouslySetInnerHTML={{ __html: item.answer }} />
                     {item.keywords && (
-                      <div className="kw-strip">
+                      <div className="kw-strip" data-nosnippet>
                         {item.keywords.map((kw, i) => (
                           <span key={i} className="kw">{kw}</span>
                         ))}

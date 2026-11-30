@@ -47,7 +47,7 @@ export default function About() {
           {/* Right Column: Experience, Mission, Principles (Sticky) */}
           <div className="about-sidebar" ref={sidebarRef}>
             <div className={`sidebar-block ${reveal(sidebarInView)}`}>
-              <h4 className="sidebar-title">{config.mission.title}</h4>
+              <h3 className="sidebar-title">{config.mission.title}</h3>
               <div className="sidebar-content">
                 {config.mission.paragraphs.map((p, i) => {
                   if (config.mission.boldText && p.includes(config.mission.boldText)) {
@@ -68,11 +68,11 @@ export default function About() {
             </div>
 
             <div className={`sidebar-block ${reveal(sidebarInView, 'stagger-1')}`}>
-              <h4 className="sidebar-title">{config.principlesSection.title}</h4>
+              <h3 className="sidebar-title">{config.principlesSection.title}</h3>
               <div className="principles-grid">
                 {config.principlesSection.items.map((p, i) => (
                   <div key={i} className="principle-card">
-                    <h5 className="principle-title">{p.title}</h5>
+                    <h4 className="principle-title">{p.title}</h4>
                     <p className="principle-desc">{p.desc}</p>
                   </div>
                 ))}

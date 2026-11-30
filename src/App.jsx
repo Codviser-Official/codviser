@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import './index.css';
 import BackgroundMesh from './components/BackgroundMesh';
 import Navbar from './components/Navbar';
+import PageHead from './PageHead';
 import Hero from './components/Hero/index';
 
 // Lazy loaded components
@@ -28,8 +29,11 @@ function ScrollToTop() {
   return null;
 }
 
-function HomeSections() {
+const homeComponents = { Services, WhyChooseUs, About, CTA };
+
+function HomeSections({ components }) {
   const { hash } = useLocation();
+  const { Services: ServicesSection, WhyChooseUs: WhySection, About: AboutSection, CTA: ContactSection } = components;
 
   // This effect runs after the lazy sections commit, including on a direct hash URL.
   useLayoutEffect(() => {
@@ -38,45 +42,51 @@ function HomeSections() {
 
   return (
     <>
-      <Services />
-      <WhyChooseUs />
-      <About />
-      <CTA />
+      <ServicesSection />
+      <WhySection />
+      <AboutSection />
+      <ContactSection />
     </>
   );
 }
 
-function Home() {
+function Home({ components = homeComponents }) {
   return (
-    <div className="scroll-wrapper">
+    <main className="scroll-wrapper">
       <Hero />
 
       <Suspense fallback={<SectionLoader />}>
-        <HomeSections />
+        <HomeSections components={components} />
       </Suspense>
-    </div>
+    </main>
   );
 }
 
-export default function App() {
+export function Site({ preloadedHome, faqPage }) {
+  const FaqPage = faqPage ?? FAQ;
   return (
-    <Router>
+    <>
+      <PageHead />
       <ScrollToTop />
       <BackgroundMesh />
       
       <Navbar />
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home components={preloadedHome} />} />
         <Route path="/faq" element={
-          <div className="page-wrapper">
+          <main className="page-wrapper">
             <Suspense fallback={<SectionLoader />}>
-              <FAQ />
+              <FaqPage />
             </Suspense>
-          </div>
+          </main>
         } />
       </Routes>
-    </Router>
+    </>
   )
+}
+
+export default function App() {
+  return <Router><Site /></Router>;
 }
 
