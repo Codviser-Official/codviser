@@ -1,13 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
+
+const mobileQuery = '(max-width: 768px), (hover: none) and (pointer: coarse)';
+
+function subscribe(onChange) {
+  const query = window.matchMedia(mobileQuery);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function getSnapshot() {
+  return window.matchMedia(mobileQuery).matches;
+}
 
 export function useIsMobile() {
-  const [mobile, setMobile] = useState(false)
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 768px)')
-    setMobile(mq.matches)
-    const handler = (e) => setMobile(e.matches)
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [])
-  return mobile
+  return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }

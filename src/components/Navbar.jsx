@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import CodviserLogo from './CodviserLogo';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
@@ -12,57 +13,61 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
-  const progressRef = useRef(null)
+  const isMobile = useIsMobile()
   const navigate = useNavigate()
   const location = useLocation()
 
-  /* ── Scroll-aware shrink & Progress ── */
   useEffect(() => {
-    const isMobile = window.innerWidth <= 768;
-    const wrapper = document.querySelector('.scroll-wrapper');
-    
-    // On non-home pages, we might not have a .scroll-wrapper
+    const wrapper = document.querySelector('.scroll-wrapper, .page-wrapper');
     const scroller = isMobile ? window : (wrapper || window);
-    
-    if (!scroller) return;
+    let previous;
 
     const onScroll = () => {
-      const scrollPos = isMobile ? window.scrollY : (wrapper ? wrapper.scrollTop : window.scrollY);
-      setScrolled(scrollPos > 40);
-    }
+      const position = scroller === window ? window.scrollY : scroller.scrollTop;
+      const next = position > 40;
+      if (next === previous) return;
+      previous = next;
+      setScrolled(next);
+    };
 
+    onScroll();
     scroller.addEventListener('scroll', onScroll, { passive: true });
     return () => scroller.removeEventListener('scroll', onScroll);
-  }, [location.pathname]);
+  }, [isMobile, location.pathname]);
 
-  /* ── Active link via IntersectionObserver ── */
   useEffect(() => {
-    if (location.pathname !== '/') {
-      setActive('');
-      return;
+    if (location.pathname !== '/') return;
+    const wrapper = document.querySelector('.scroll-wrapper');
+    if (!wrapper) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      }
+    }, { root: isMobile ? null : wrapper, threshold: 0.3 });
+    const ids = ['hero', 'services', 'about', 'contact'];
+    const observed = new Set();
+
+    function observeSections() {
+      for (const id of ids) {
+        const section = document.getElementById(id);
+        if (!section || observed.has(section)) continue;
+        observed.add(section);
+        observer.observe(section);
+      }
+      if (observed.size === ids.length) mutations.disconnect();
     }
 
-    const isMobile = window.innerWidth <= 768;
-    const wrapper = document.querySelector('.scroll-wrapper');
-    const sectionIds = ['hero', 'services', 'about', 'contact'];
-    const observers = [];
+    // Services, About and Contact can mount after the navbar's first effect.
+    const mutations = new MutationObserver(observeSections);
+    mutations.observe(wrapper, { childList: true });
+    observeSections();
 
-    sectionIds.forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActive(id) },
-        { 
-          root: isMobile ? null : wrapper, 
-          threshold: 0.3 
-        }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-
-    return () => observers.forEach(o => o.disconnect());
-  }, [location.pathname]);
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
+  }, [isMobile, location.pathname]);
 
   const close = () => setMenuOpen(false)
 
@@ -78,22 +83,8 @@ export default function Navbar() {
 
     const el = document.getElementById(id);
     if (el) {
-      const isMobile = window.innerWidth <= 768;
-      const wrapper = document.querySelector('.scroll-wrapper');
-      
-      if (isMobile) {
-        window.scrollTo({
-          top: el.offsetTop - 56,
-          behavior: 'smooth'
-        });
-      } else if (wrapper) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({
-          top: el.offsetTop - 56,
-          behavior: 'smooth'
-        });
-      }
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' });
       close();
     }
   };
@@ -114,7 +105,7 @@ export default function Navbar() {
               <li key={label}>
                 <a
                   href={href}
-                  className={active === id ? 'active' : ''}
+                  className={location.pathname === '/' && active === id ? 'active' : ''}
                   onClick={(e) => handleNavClick(e, href)}
                 >
                   {label}

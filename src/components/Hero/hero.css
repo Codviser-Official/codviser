@@ -115,8 +115,12 @@
     background:
       radial-gradient(ellipse 38% 38% at 72% 24%, rgb(195 247 249 / 64%), transparent),
       radial-gradient(ellipse 36% 28% at 24% 88%, rgb(255 230 165 / 48%), transparent);
-    animation: hero-gradient-drift 14s ease-in-out infinite alternate;
+    animation: hero-gradient-drift 14s ease-in-out infinite alternate paused;
     content: '';
+  }
+
+  .hero-section.hero-in-view::before {
+    animation-play-state: running;
   }
 
   .hero-cta:active {
@@ -147,6 +151,11 @@
   }
 }
 
+@keyframes hero-gradient-breathe {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
 @media (max-width: 768px) {
   .hero-section {
     padding-top: clamp(4.25rem, 9svh, 5.25rem);
@@ -172,5 +181,15 @@
 
   .hero-stack {
     display: none;
+  }
+
+}
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-section::before {
+      inset: 0;
+      animation-name: hero-gradient-breathe;
+    }
   }
 }

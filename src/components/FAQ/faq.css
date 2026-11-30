@@ -2,7 +2,7 @@
   position: relative;
   z-index: 2;
   background: var(--site-content-wash);
-  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .faq-hero {

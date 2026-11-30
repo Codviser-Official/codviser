@@ -41,20 +41,29 @@ export default function useHeroMotion(heroRef) {
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const observer = new IntersectionObserver(([entry]) => {
+        hero.classList.toggle('hero-in-view', entry.isIntersecting);
+      });
+      observer.observe(hero);
 
       if (nav) timeline.from(nav, { opacity: 0, y: -9, duration: 0.75 }, 0.1);
 
       timeline
         .from('.hero-line > span', { yPercent: 108, duration: 0.85, stagger: 0.1 }, 0.22)
         .from('.hero-subheadline', { opacity: 0, y: 12, duration: 0.68 }, 0.65)
-        .from('.hero-cta-wrap', { opacity: 0, scale: 0.94, duration: 0.64 }, 0.83)
-        .from('.hero-stack', { opacity: 0, x: 16, filter: 'blur(8px)', duration: 0.72, clearProps: 'filter' }, 0.95);
+        .from('.hero-cta-wrap', { opacity: 0, scale: 0.94, duration: 0.64 }, 0.83);
+
+      if (getComputedStyle(hero.querySelector('.hero-stack')).display !== 'none') {
+        timeline.from('.hero-stack', { opacity: 0, x: 16, duration: 0.72 }, 0.95);
+      }
 
       const finishOnFocus = () => timeline.progress(1);
       hero.addEventListener('focusin', finishOnFocus);
       nav?.addEventListener('focusin', finishOnFocus);
 
       return () => {
+        observer.disconnect();
+        hero.classList.remove('hero-in-view');
         hero.removeEventListener('focusin', finishOnFocus);
         nav?.removeEventListener('focusin', finishOnFocus);
       };
